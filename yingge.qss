@@ -1,0 +1,29 @@
+QWidget { background: #15161b; color: #ededf5; font: 14px "Microsoft YaHei UI"; }
+QWidget#bar, QWidget#side, QListWidget { background: #1b1c23; }
+QLabel { background: transparent; }
+QLabel#heading { font-size: 17px; font-weight: bold; }
+QLabel#brand { font-size: 21px; font-weight: bold; }
+QLabel#value { font-size: 30px; font-weight: bold; color: #b197ff; }
+QLabel#muted, QPushButton:disabled { color: #999bad; }
+QPushButton, QComboBox, QLineEdit { border: 1px solid #393a48; border-radius: 6px; padding: 6px 10px; background: #24252e; }
+QPushButton:hover, QComboBox:hover { background: #333442; }
+QPushButton:checked, QPushButton#primary { background: #7955d9; border-color: #886ae8; color: white; }
+QPushButton#primary:hover { background: #906afa; }
+QPushButton#icon { font: 17px "Segoe MDL2 Assets"; background: transparent; border: none; padding: 7px; }
+QPushButton#icon:hover, QPushButton#icon:checked { background: #38334b; color: #c8aeff; }
+QPushButton#play { font: 20px "Segoe MDL2 Assets"; border-radius: 19px; background: #855deb; border: none; padding: 0; }
+QPushButton#play:hover { background: #a583ff; }
+QLineEdit:focus { border-color: #966df8; }
+QListWidget, QScrollArea { border: none; outline: none; }
+QListWidget::item { padding: 10px 6px; border-left: 3px solid transparent; border-bottom: 1px solid #292a34; }
+QListWidget::item:hover { background: #252633; }
+QListWidget::item:selected { border-left-color: #ad82ff; background: #383050; color: white; }
+QSplitter::handle { background: #30313c; }
+QSplitter::handle:hover { background: #976df5; }
+QSlider::groove:horizontal { height: 5px; background: #434456; border-radius: 2px; }
+QSlider::sub-page:horizontal { background: #a27bff; border-radius: 2px; }
+QSlider::handle:horizontal { background: #f6f2ff; border: 2px solid #9a6fff; width: 10px; margin: -5px 0; border-radius: 7px; }
+QScrollBar:vertical { width: 8px; background: transparent; }
+QScrollBar::handle:vertical { background: #505161; min-height: 30px; border-radius: 4px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QToolTip { color: white; background: #343545; }
