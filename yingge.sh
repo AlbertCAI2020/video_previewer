@@ -13,7 +13,7 @@ if (( $# )); then shift; fi
 case "$mode" in
     run)   exec "$python" -B yingge.py "$@" ;;
     test)  exec "$python" -X utf8 -B -m unittest discover -s tests -t . "$@" ;;
-    diagnose) exec "$python" -X utf8 -B yingge.py --diagnose ;;
+    diagnose) exec "$python" -X utf8 -B yingge.py --diagnose "$@" ;;
     debug) exec "$python" -X utf8 -B -m pdb yingge.py "$@" ;;
     *)     echo '用法：./yingge.sh [run|test|debug|diagnose]' >&2; exit 2 ;;
 esac

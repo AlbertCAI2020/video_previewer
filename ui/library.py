@@ -13,6 +13,7 @@ from database.repository import path_key
 from services.cache import cache_path, cache_files
 from services.scanner import FORMATS, discover, inspect_paths, moved_files
 from services.tasks import Work, ReadCovers, COVER_SIZE
+from services.workdir import DEFAULT_WORKDIR, configured_workdir, save_workdir
 from ui.common import button, label, clock
 
 
@@ -359,9 +360,38 @@ class Library:
         menu.addAction('重新检查文件', self.recheck)
         menu.addAction('快照数量…', self.choose_count)
         menu.addAction('缓存占用与清理…', self.cache_usage)
+        self.workdir_menu(menu.addMenu('工作目录'))
         menu.addAction('播放诊断…', self.diagnostics)
         menu.addAction('取消后台任务', self.stop_jobs)
         menu.exec(QCursor.pos())
+        menu.deleteLater()
+
+    def workdir_menu(self, menu):
+        current, saved = Path.cwd(), configured_workdir()
+        menu.addAction(f'当前：{current}'.replace('&', '&&')).setEnabled(False)
+        if saved != current:
+            menu.addAction(f'下次启动：{saved}'.replace('&', '&&')).setEnabled(False)
+        menu.addSeparator()
+        menu.addAction('选择文件夹…', self.choose_workdir)
+        reset = menu.addAction('恢复默认目录', lambda: self.change_workdir(DEFAULT_WORKDIR))
+        reset.setEnabled(saved != DEFAULT_WORKDIR)
+
+    def choose_workdir(self):
+        folder = QFileDialog.getExistingDirectory(self, '选择工作目录', str(Path.cwd()))
+        if folder:
+            self.change_workdir(Path(folder))
+
+    def change_workdir(self, path):
+        if path == configured_workdir():
+            return
+        message = (f'下次启动时使用以下工作目录？\n{path}\n\n'
+                   '视频库、快照和偏好设置将从该目录读取。空目录会创建新库，原数据不会自动迁移。')
+        if QMessageBox.question(self, '更改工作目录', message) != QMessageBox.Yes:
+            return
+        try:
+            save_workdir(path)
+        except OSError as exc:
+            QMessageBox.warning(self, '无法设置工作目录', str(exc))
 
     def stop_jobs(self):
         self.cancel_operation()
